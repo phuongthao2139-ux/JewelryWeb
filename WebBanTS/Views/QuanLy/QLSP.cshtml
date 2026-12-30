@@ -1,0 +1,162 @@
+﻿@model List<WebBanTS.tblTrangSuc>
+@{
+    ViewBag.Title = "Quản Lý Sản Phẩm";
+    Layout = "~/Views/Shared/_LayoutQL.cshtml";
+}
+
+<div>
+    <h1 class="ad-title">Sản phẩm</h1>
+
+    <div class="card shadow-sm mb-4">
+        <div class="card-body">
+            <div class="row align-items-center">
+                <div class="col-12 col-lg-3 mb-2 mb-lg-0">
+                    <a href="@Url.Action("ThemSP","QuanLy")" class="btn btn-lm w-100">
+                        <i class="bi bi-plus-lg"></i> Thêm sản phẩm mới
+                    </a>
+                </div>
+                <div class="col-12 col-lg-9">
+                    @using (Html.BeginForm("QLSP", "QuanLy", FormMethod.Get, new { @class = "row g-2" }))
+                    {
+                        <div class="col-12 col-md-4">
+                            <select name="filterType" class="form-select">
+                                <option value="all">Tất cả danh mục</option>
+                                <option value="ten">Tên sản phẩm</option>
+                                <option value="loai">Mã loại</option>
+                            </select>
+                        </div>
+                        <div class="col-9 col-md-6">
+                            <input type="text" name="keyword" class="form-control"
+                                   placeholder="Nhập từ khóa..."
+                                   value="@Request.QueryString["keyword"]" />
+                        </div>
+                        <div class="col-3 col-md-2">
+                            <button type="submit" class="btn btn-lm-line w-100">
+                                <i class="bi bi-search"></i>
+                                <span class="d-none d-md-inline"> Tìm</span>
+                            </button>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card shadow-sm d-none d-md-block">
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-hover mb-0 align-middle">
+                    <thead>
+                        <tr>
+                            <th class="text-center">Mã SP</th>
+                            <th>Tên Sản Phẩm</th>
+                            <th class="text-center">Mã Loại</th>
+                            <th class="text-end">Giá Bán</th>
+                            <th class="text-center">Số Lượng</th>
+                            <th class="text-center">Trạng Thái</th>
+                            <th class="text-center" style="width: 180px;">Thao tác</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model)
+                        {
+                            <tr>
+                                <td class="text-center fw-bold">@item.MaSP</td>
+                                <td>
+                                    <div class="fw-bold text-dark">@item.TenSP</div>
+                                    <small class="text-muted">SKU: @item.SKU</small>
+                                </td>
+                                <td class="text-center">@item.MaLoai</td>
+                                <td class="text-end ad-price">
+                                    @string.Format("{0:#,##0}", item.GiaBIGINT) đ
+                                </td>
+                                <td class="text-center">@item.SoLuong</td>
+                                <td class="text-center">
+                                    @if (item.Active == true)
+                                    {
+                                        <span class="ad-badge s3">Đang kinh doanh</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="ad-badge">Đã ẩn</span>
+                                    }
+                                </td>
+                                <td class="text-center">
+                                    <div class="btn-group" role="group">
+                                        <a href="@Url.Action("Edit", "QuanLy", new { id = item.MaSP })"
+                                           class="btn btn-sm btn-lm-line" title="Chỉnh sửa">
+                                            <i class="bi bi-pencil"></i> Sửa
+                                        </a>
+                                        @using (Html.BeginForm("DeleteConfirmed", "QuanLy", new { id = item.MaSP }, FormMethod.Post, new { @class = "d-inline" }))
+                                        {
+                                            @Html.AntiForgeryToken()
+                                            <button type="submit" class="btn btn-sm btn-outline-danger"
+                                                    onclick="return confirm('Bạn có chắc chắn muốn ẩn sản phẩm này không?')">
+                                                <i class="bi bi-eye-slash"></i> Ẩn
+                                            </button>
+                                        }
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="d-md-none">
+        <div class="d-flex justify-content-between align-items-center mb-2 px-1">
+            <h6 class="m-0 fw-bold">Danh sách sản phẩm</h6>
+        </div>
+        @foreach (var item in Model)
+        {
+            <div class="card shadow-sm mb-3">
+                <div class="card-body p-3">
+                    <div class="d-flex justify-content-between align-items-start mb-2">
+                        <div>
+                            <div class="fw-bold text-dark">@item.TenSP</div>
+                            <small class="text-muted">SKU: @item.SKU &nbsp;|&nbsp; Mã SP: @item.MaSP</small>
+                        </div>
+                        @if (item.Active == true)
+                        {
+                            <span class="ad-badge s3 ms-2 flex-shrink-0">Đang KD</span>
+                        }
+                        else
+                        {
+                            <span class="ad-badge ms-2 flex-shrink-0">Đã ẩn</span>
+                        }
+                    </div>
+                    <div class="row g-1 mb-3 text-sm">
+                        <div class="col-6">
+                            <span class="text-muted">Mã loại:</span> <strong>@item.MaLoai</strong>
+                        </div>
+                        <div class="col-6">
+                            <span class="text-muted">Số lượng:</span> <strong>@item.SoLuong</strong>
+                        </div>
+                        <div class="col-12">
+                            <span class="text-muted">Giá bán:</span>
+                            <strong class="ad-price">@string.Format("{0:#,##0}", item.GiaBIGINT) đ</strong>
+                        </div>
+                    </div>
+                    <div class="d-flex gap-2">
+                        <a href="@Url.Action("Edit", "QuanLy", new { id = item.MaSP })"
+                           class="btn btn-sm btn-lm-line flex-fill">
+                            <i class="bi bi-pencil"></i> Sửa
+                        </a>
+                        @using (Html.BeginForm("DeleteConfirmed", "QuanLy", new { id = item.MaSP }, FormMethod.Post, new { @class = "flex-fill" }))
+                        {
+                            @Html.AntiForgeryToken()
+                            <button type="submit" class="btn btn-sm btn-outline-danger w-100"
+                                    onclick="return confirm('Bạn có chắc chắn muốn ẩn sản phẩm này không?')">
+                                <i class="bi bi-eye-slash"></i> Ẩn
+                            </button>
+                        }
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+
+</div>

@@ -1,0 +1,80 @@
+﻿@model IEnumerable<WebBanTS.Models.CartItem>
+@{
+    ViewBag.Title = "Giỏ hàng của bạn";
+    Layout = "~/Views/Shared/_TrangChu.cshtml";
+}
+
+<div class="container pt-5">
+    <h1 class="lm-title mb-4">Giỏ hàng</h1>
+
+    @if (!Model.Any())
+    {
+        <div class="lm-empty">
+            <p class="mb-3">Giỏ hàng của bạn đang trống.</p>
+            <a href="@Url.Action("Index", "Main")" class="btn btn-lm">Chọn trang sức</a>
+        </div>
+    }
+    else
+    {
+        <div class="row g-4">
+            <div class="col-lg-8">
+                <div class="lm-panel py-2">
+                    @foreach (var item in Model)
+                    {
+                        <div class="lm-line">
+                            <img src="~/Content/HinhAnh/@item.sHinhAnh" alt="@item.sTenSP" />
+                            <div>
+                                <div class="fw-semibold">@item.sTenSP</div>
+                                <div class="small lm-muted">@string.Format("{0:N0}", item.lGia) đ</div>
+                            </div>
+                            <input type="number" class="form-control txtQuantity" data-id="@item.iMaSP" value="@item.iSoLuong" min="1" aria-label="Số lượng" />
+                            <div class="lm-price">@string.Format("{0:N0}", item.dThanhTien) đ</div>
+                            <a href="@Url.Action("XoaGioHang", "GioHang", new { iMaSP = item.iMaSP })" class="lm-remove" aria-label="Xóa @item.sTenSP" title="Xóa">
+                                <i class="far fa-trash-alt"></i>
+                            </a>
+                        </div>
+                    }
+                </div>
+            </div>
+            <div class="col-lg-4">
+                <div class="lm-panel">
+                    <div class="lm-total pt-0 mb-3">
+                        <span>Tổng tiền</span>
+                        <strong>@string.Format("{0:N0}", ViewBag.TongTien) đ</strong>
+                    </div>
+                    <a href="@Url.Action("DatHang", "GioHang")" class="btn btn-lm w-100 py-3 mb-2">Thanh toán</a>
+                    <a href="@Url.Action("Index", "Main")" class="btn btn-lm-line w-100">Tiếp tục mua sắm</a>
+                </div>
+            </div>
+        </div>
+    }
+</div>
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script>
+    $(function () {
+        $('.txtQuantity').on('change', function () {
+            var quantity = $(this).val();
+            var productid = $(this).data('id');
+
+            if (quantity < 1) {
+                alert("Số lượng không được nhỏ hơn 1");
+                $(this).val(1);
+                return;
+            }
+
+            $.ajax({
+                url: '@Url.Action("CapNhatGioHang", "GioHang")',
+                type: 'POST',
+                data: { iMaSP: productid, iSoLuong: quantity },
+                success: function (response) {
+                    if (response.status == true) {
+                        window.location.reload();
+                    } else {
+                        alert("Có lỗi xảy ra khi cập nhật giỏ hàng");
+                    }
+                }
+            });
+        });
+    });
+</script>

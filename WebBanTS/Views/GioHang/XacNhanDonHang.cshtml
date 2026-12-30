@@ -1,0 +1,37 @@
+﻿@{
+    ViewBag.Title = "Xác nhận đơn hàng";
+    Layout = "~/Views/Shared/_TrangChu.cshtml";
+
+    var method = TempData["PaymentMethod"] as string;
+    var total = TempData["TotalAmount"];
+}
+
+<div class="container pt-5">
+    <div class="lm-panel mx-auto text-center" style="max-width: 560px;">
+        <i class="fas fa-check-circle mb-3" style="font-size: 56px; color: var(--emerald-700);"></i>
+        <h1 class="lm-title mb-2">Đặt hàng thành công</h1>
+        <p class="lm-muted">Cảm ơn bạn đã chọn LUMIERE Jewelry. Đơn hàng của bạn đang được xử lý.</p>
+
+        @if (method == "Chuyển khoản")
+        {
+            <h2 class="fs-4 mt-4">Quét mã để thanh toán</h2>
+            <img src="~/Content/HinhAnh/QR_ThanhToan.png" alt="Mã QR thanh toán" class="img-fluid my-2" style="max-width: 300px;" />
+            <div class="text-start">
+                <div class="lm-summary-row"><span class="lm-muted">Số tiền</span><strong class="lm-price">@string.Format("{0:N0}", total) đ</strong></div>
+                <div class="lm-summary-row"><span class="lm-muted">Chủ tài khoản</span><strong>CONG TY LUMIERE</strong></div>
+                <div class="lm-summary-row"><span class="lm-muted">Nội dung</span><strong>LM @DateTime.Now.ToString("ddMMyy")</strong></div>
+            </div>
+            <p class="small lm-muted mt-3">Hệ thống sẽ xác nhận sau khi nhận được tiền chuyển khoản.</p>
+        }
+        else
+        {
+            <div class="text-start mt-4">
+                <div class="lm-summary-row"><span class="lm-muted">Hình thức</span><strong>Thanh toán khi nhận hàng (COD)</strong></div>
+                <div class="lm-summary-row"><span class="lm-muted">Số tiền cần chuẩn bị</span><strong class="lm-price">@string.Format("{0:N0}", total) đ</strong></div>
+            </div>
+            <p class="small lm-muted mt-3">Nhân viên LUMIERE sẽ gọi theo số điện thoại đã đăng ký để xác nhận trước khi giao.</p>
+        }
+
+        <a href="@Url.Action("Index", "Main")" class="btn btn-lm px-5 mt-3">Tiếp tục mua sắm</a>
+    </div>
+</div>

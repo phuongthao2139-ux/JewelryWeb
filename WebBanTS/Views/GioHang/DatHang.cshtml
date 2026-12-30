@@ -1,0 +1,68 @@
+﻿@using WebBanTS.Models
+@model IEnumerable<CartItem>
+@{
+    ViewBag.Title = "Thanh toán đơn hàng - LUMIERE";
+    Layout = "~/Views/Shared/_TrangChu.cshtml";
+    var kh = Session["User"] as WebBanTS.tblKhachHang;
+}
+
+<div class="container pt-5">
+    <h1 class="lm-title mb-4">Thanh toán</h1>
+    <div class="row g-4">
+        <div class="col-lg-7">
+            @using (Html.BeginForm("DongYDatHang", "GioHang"))
+            {
+                <div class="lm-panel">
+                    <div class="row g-3">
+                        <div class="col-sm-6">
+                            <label class="form-label">Họ tên khách hàng</label>
+                            <input type="text" class="form-control bg-light" value="@kh.TenKH" readonly />
+                        </div>
+                        <div class="col-sm-6">
+                            <label class="form-label">Số điện thoại</label>
+                            <input type="text" class="form-control bg-light" value="@kh.DienThoai" readonly />
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label" for="diaChi">Địa chỉ nhận hàng</label>
+                            <textarea id="diaChi" name="DiaChiGiaoHang" class="form-control" rows="2" required placeholder="Số nhà, đường, phường, quận, tỉnh/thành">@kh.DiaChi</textarea>
+                        </div>
+                    </div>
+
+                    <div class="form-label mt-4">Phương thức thanh toán</div>
+                    <input type="radio" name="PhuongThuc" id="pt_cod" value="Tiền mặt (COD)" checked class="btn-check" />
+                    <label class="lm-pay mb-2" for="pt_cod">
+                        <i class="fas fa-money-bill-wave fa-lg"></i>
+                        <span><strong class="d-block">Tiền mặt (COD)</strong><small class="lm-muted">Thanh toán khi nhận hàng</small></span>
+                    </label>
+                    <input type="radio" name="PhuongThuc" id="pt_bank" value="Chuyển khoản" class="btn-check" />
+                    <label class="lm-pay" for="pt_bank">
+                        <i class="fas fa-qrcode fa-lg"></i>
+                        <span><strong class="d-block">Chuyển khoản</strong><small class="lm-muted">Quét mã QR để thanh toán</small></span>
+                    </label>
+
+                    <button type="submit" class="btn btn-lm w-100 py-3 mt-4">Xác nhận đặt hàng</button>
+                </div>
+            }
+        </div>
+
+        <div class="col-lg-5">
+            <div class="lm-panel">
+                <h2 class="fs-3 mb-2">Đơn hàng của bạn</h2>
+                @foreach (var item in Model)
+                {
+                    <div class="lm-summary-row">
+                        <div>
+                            <div>@item.sTenSP</div>
+                            <small class="lm-muted">@item.iSoLuong × @string.Format("{0:N0}", item.lGia) đ</small>
+                        </div>
+                        <div class="lm-price">@string.Format("{0:N0}", item.dThanhTien) đ</div>
+                    </div>
+                }
+                <div class="lm-total">
+                    <span>Tổng thanh toán</span>
+                    <strong>@string.Format("{0:N0}", Model.Sum(n => n.dThanhTien)) đ</strong>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

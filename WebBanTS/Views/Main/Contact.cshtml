@@ -1,0 +1,43 @@
+﻿@{
+    ViewBag.Title = "Liên hệ - LUMIERE Jewelry";
+    Layout = "~/Views/Shared/_TrangChu.cshtml";
+}
+
+<section class="lm-band">
+    <div class="container">
+        <h1>Liên hệ</h1>
+        <p>Ghé cửa hàng hoặc để lại lời nhắn cho LUMIERE.</p>
+    </div>
+</section>
+
+<div class="container pt-5">
+    <div class="row g-4">
+        <div class="col-md-5">
+            <div class="lm-panel h-100">
+                <h2 class="fs-3 mb-3">Thông tin trụ sở</h2>
+                <div class="d-flex gap-3 mb-3"><i class="fas fa-map-marker-alt mt-1"></i><div>123 Đại lộ Lê Lợi, Phường Bến Nghé, Quận 1, TP. Hồ Chí Minh</div></div>
+                <div class="d-flex gap-3 mb-3"><i class="fas fa-phone-alt mt-1"></i><div>Hotline: 1900 8888 (8:00 - 21:00)</div></div>
+                <div class="d-flex gap-3"><i class="fas fa-envelope mt-1"></i><div>info@lumierejewelry.vn</div></div>
+            </div>
+        </div>
+        <div class="col-md-7">
+            <div class="lm-panel">
+                <h2 class="fs-3 mb-3">Gửi tin nhắn</h2>
+                <form action="#" method="post">
+                    <div class="row g-3">
+                        <div class="col-md-6"><input type="text" class="form-control" placeholder="Họ và tên" aria-label="Họ và tên" required></div>
+                        <div class="col-md-6"><input type="email" class="form-control" placeholder="Email liên hệ" aria-label="Email liên hệ" required></div>
+                        <div class="col-12"><input type="text" class="form-control" placeholder="Tiêu đề" aria-label="Tiêu đề"></div>
+                        <div class="col-12"><textarea class="form-control" rows="5" placeholder="Nội dung lời nhắn..." aria-label="Nội dung" required></textarea></div>
+                        <div class="col-12"><button type="submit" class="btn btn-lm px-5">Gửi tin nhắn</button></div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="lm-map lm-panel p-0 overflow-hidden mt-4">
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m12!1m3!1d3919.460232428343!2d106.701977!3d10.775658!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x31752f4749f7b11d%3A0x685511b8b8098c42!2zTMOqIEzhu6NpLCBC4bq_biBOZ2jDqSwgUXXhuq1uIDEsIFRowpbmggcGjhu5EgSOG7kyBDaMOtIE1pbmgsIFZp4buHdCBOYW0!5e0!3m2!1svi!2s!4v1712345678901!5m2!1svi!2s" title="Bản đồ cửa hàng" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+                </iframe>
+    </div>
+</div>

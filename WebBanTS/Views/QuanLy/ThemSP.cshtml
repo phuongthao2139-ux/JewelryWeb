@@ -1,0 +1,67 @@
+﻿@model WebBanTS.Models.SanPham
+
+@{
+    ViewBag.Title = "Thêm mới trang sức";
+    Layout = "~/Views/Shared/_LayoutQL.cshtml";
+}
+
+<h1 class="ad-title">Thêm sản phẩm</h1>
+<div class="card ad-form">
+    <div class="card-body p-4">
+        @using (Html.BeginForm("ThemSP", "QuanLy", FormMethod.Post, new { enctype = "multipart/form-data" }))
+        {
+            @Html.AntiForgeryToken()
+            @Html.ValidationSummary(true, "", new { @class = "alert alert-danger" })
+
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="field">
+                        <label class="d-block">Tên sản phẩm</label>
+                        @Html.TextBoxFor(model => model.TenSP, new { @class = "form-control", placeholder = "Nhập tên trang sức..." })
+                        @Html.ValidationMessageFor(model => model.TenSP, "", new { @class = "text-danger" })
+                    </div>
+
+                    <div class="field">
+                        <label class="d-block">Mã SKU (Để trống nếu tự sinh)</label>
+                        @Html.TextBoxFor(model => model.SKU, new { @class = "form-control", placeholder = "VD: NHAN-001" })
+                    </div>
+
+                    <div class="field">
+                        <label class="d-block">Giá bán (VNĐ)</label>
+                        @Html.EditorFor(model => model.GiaBIGINT, new { htmlAttributes = new { @class = "form-control", type = "number" } })
+                    </div>
+
+                    <div class="field">
+                        <label class="d-block">Số lượng kho</label>
+                        @Html.EditorFor(model => model.SoLuong, new { htmlAttributes = new { @class = "form-control", type = "number" } })
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="field">
+                        <label class="d-block">Loại trang sức</label>
+                        @Html.DropDownListFor(model => model.MaLoai, new SelectList(Model.ListLoais, "MaLoai", "TenLoai"), "-- Chọn loại --", new { @class = "form-select" })
+                    </div>
+
+                    <div class="field">
+                        <label class="d-block">Thương hiệu</label>
+                        @Html.DropDownListFor(model => model.MaThuongHieu, new SelectList(Model.ListThuongHieus, "MaThuongHieu", "TenThuongHieu"), "-- Chọn thương hiệu --", new { @class = "form-select" })
+                    </div>
+
+                    <div class="field">
+                        <label class="d-block">Mô tả sản phẩm</label>
+                        @Html.TextAreaFor(model => model.MoTa, new { @class = "form-control", rows = "5" })
+                    </div>
+                </div>
+            </div>
+
+            <hr />
+            <div class="d-flex justify-content-end gap-2">
+                <button type="submit" class="btn btn-lm px-4">
+                    <i class="fas fa-save me-2"></i> Lưu sản phẩm
+                </button>
+                <a href="@Url.Action("QLSP")" class="btn btn-lm-line px-4">Quay lại</a>
+            </div>
+        }
+    </div>
+</div>

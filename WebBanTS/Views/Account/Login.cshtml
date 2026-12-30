@@ -1,0 +1,40 @@
+﻿@{
+    ViewBag.Title = "Đăng nhập - LUMIERE";
+    Layout = "~/Views/Shared/_TrangChu.cshtml";
+}
+
+<div class="container">
+    <div class="lm-auth">
+        <div class="lm-auth-art">
+            <div class="lm-niche"><img src="~/Content/HinhAnh/HinhAnh/Nhan_003_2.png" alt="" /></div>
+        </div>
+        <div class="lm-auth-form">
+            <h1 class="lm-title mb-4">Đăng nhập</h1>
+
+            @if (TempData["Message"] != null)
+            {
+                <div class="alert alert-warning py-2">@TempData["Message"]</div>
+            }
+            @if (ViewBag.Error != null)
+            {
+                <div class="alert alert-danger py-2">@ViewBag.Error</div>
+            }
+
+            @using (Html.BeginForm("Login", "Account", FormMethod.Post))
+            {
+                <div class="mb-3">
+                    <label class="form-label" for="username">Tên đăng nhập</label>
+                    <input type="text" id="username" name="username" class="form-control" required autocomplete="username" />
+                </div>
+                <div class="mb-4">
+                    <label class="form-label" for="password">Mật khẩu</label>
+                    <input type="password" id="password" name="password" class="form-control" required autocomplete="current-password" />
+                </div>
+                <button type="submit" class="btn btn-lm w-100 py-3 mb-3">Đăng nhập</button>
+                <div class="text-center">
+                    Chưa có tài khoản? <a href="@Url.Action("Register", "Account")">Đăng ký</a>
+                </div>
+            }
+        </div>
+    </div>
+</div>

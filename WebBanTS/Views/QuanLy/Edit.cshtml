@@ -1,0 +1,100 @@
+﻿@model WebBanTS.Models.SanPham
+
+@{
+    ViewBag.Title = "Chỉnh sửa sản phẩm";
+    Layout = "~/Views/Shared/_LayoutQL.cshtml";
+}
+
+<div>
+    <h1 class="ad-title">Sửa sản phẩm</h1>
+<div class="card ad-form">
+    <div class="card-body p-4">
+            @using (Html.BeginForm())
+            {
+                @Html.AntiForgeryToken()
+
+                @* Quan trọng: Giữ lại MaSP để Controller biết đang sửa sản phẩm nào *@
+                @Html.HiddenFor(model => model.MaSP)
+
+                <div>
+                    @Html.ValidationSummary(true, "", new { @class = "alert alert-danger" })
+
+                    <div class="row">
+                        @* CỘT TRÁI *@
+                        <div class="col-md-6">
+                            <div class="field">
+                                <label class="d-block">Tên sản phẩm</label>
+                                @Html.EditorFor(model => model.TenSP, new { htmlAttributes = new { @class = "form-control" } })
+                                @Html.ValidationMessageFor(model => model.TenSP, "", new { @class = "text-danger" })
+                            </div>
+
+                            <div class="field">
+                                <label class="d-block">Mã SKU</label>
+                                @Html.EditorFor(model => model.SKU, new { htmlAttributes = new { @class = "form-control" } })
+                                @Html.ValidationMessageFor(model => model.SKU, "", new { @class = "text-danger" })
+                            </div>
+
+                            <div class="field">
+                                <label class="d-block">Giá bán (VNĐ)</label>
+                                @Html.EditorFor(model => model.GiaBIGINT, new { htmlAttributes = new { @class = "form-control", type = "number" } })
+                                @Html.ValidationMessageFor(model => model.GiaBIGINT, "", new { @class = "text-danger" })
+                            </div>
+
+                            <div class="field">
+                                <label class="d-block">Trạng thái hiển thị</label>
+                                <div class="checkbox mt-2">
+                                    @Html.EditorFor(model => model.Active, new { htmlAttributes = new { @class = "form-select d-inline-block w-auto" } })
+                                    <span class="ms-2">Hoạt động</span>
+                                    @Html.ValidationMessageFor(model => model.Active, "", new { @class = "text-danger" })
+                                </div>
+                            </div>
+                        </div>
+
+                        @* CỘT PHẢI *@
+                        <div class="col-md-6">
+                            <div class="field">
+                                <label class="d-block">Loại trang sức</label>
+                                @Html.DropDownListFor(model => model.MaLoai,
+                                    new SelectList(Model.ListLoais, "MaLoai", "TenLoai"),
+                                    new { @class = "form-select" })
+                                @Html.ValidationMessageFor(model => model.MaLoai, "", new { @class = "text-danger" })
+                            </div>
+
+                            <div class="field">
+                                <label class="d-block">Thương hiệu</label>
+                                @Html.DropDownListFor(model => model.MaThuongHieu,
+                                    new SelectList(Model.ListThuongHieus, "MaThuongHieu", "TenThuongHieu"),
+                                    new { @class = "form-select" })
+                                @Html.ValidationMessageFor(model => model.MaThuongHieu, "", new { @class = "text-danger" })
+                            </div>
+
+                            <div class="field">
+                                <label class="d-block">Số lượng trong kho</label>
+                                @Html.EditorFor(model => model.SoLuong, new { htmlAttributes = new { @class = "form-control", type = "number" } })
+                                @Html.ValidationMessageFor(model => model.SoLuong, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="field">
+                        <label class="d-block">Mô tả chi tiết</label>
+                        @Html.TextAreaFor(model => model.MoTa, new { @class = "form-control", rows = "4" })
+                        @Html.ValidationMessageFor(model => model.MoTa, "", new { @class = "text-danger" })
+                    </div>
+
+                    <hr />
+                    <div class="d-flex justify-content-end gap-2">
+                        <button type="submit" class="btn btn-lm px-4">
+                            <i class="fas fa-save me-2"></i> Cập nhật thay đổi
+                        </button>
+                        <a href="@Url.Action("QLSP")" class="btn btn-lm-line px-4">Hủy bỏ</a>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+}

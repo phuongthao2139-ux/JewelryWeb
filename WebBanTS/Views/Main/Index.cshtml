@@ -1,0 +1,238 @@
+﻿@model List<WebBanTS.tblTrangSuc>
+@{
+    var loaiDuyNhat = Model.Where(sp => sp.tblLoaiTrangSuc != null).Select(sp => sp.tblLoaiTrangSuc.TenLoai).Distinct().ToList();
+    var chatlieuDuyNhat = Model.Where(sp => sp.tblChatLieu != null).Select(sp => sp.tblChatLieu.TenChatLieu).Distinct().ToList();
+    var thDuyNhat = Model.Where(sp => sp.tblThuongHieu != null).Select(sp => sp.tblThuongHieu.TenThuongHieu).Distinct().ToList();
+
+    string tuKhoa = ViewBag.CurrentFilter as string;
+    string tenDanhMuc = ViewBag.CategoryName as string;
+    // Đang tìm kiếm / xem danh mục thì hiện thẳng kết quả, không chèn banner
+    bool dangLoc = !string.IsNullOrEmpty(tuKhoa) || !string.IsNullOrEmpty(tenDanhMuc);
+
+    ViewBag.Title = "LUMIERE Jewelry - " + (tenDanhMuc ?? "Cửa hàng");
+    Layout = "~/Views/Shared/_TrangChu.cshtml";
+}
+
+@if (!dangLoc)
+{
+    <section class="lm-hero">
+        <div class="container">
+            <div id="bannerCarousel" class="carousel slide carousel-fade" data-bs-ride="carousel" data-bs-interval="5000">
+                <div class="carousel-inner">
+                    <div class="carousel-item active">
+                        <div class="lm-hero-slide">
+                            <div>
+                                <h1>Tôn vinh vẻ đẹp,<br />trang sức tinh xảo</h1>
+                                <p>Khám phá những thiết kế sang trọng, tinh tế giúp bạn tỏa sáng trong mọi khoảnh khắc.</p>
+                                <div class="lm-hero-actions">
+                                    <a href="@Url.Action("ProductDetails", "Main", new { id = 3 })" class="btn btn-lm-gold">Xem sản phẩm này</a>
+                                    <a href="#san-pham" class="btn btn-lm-light">Tất cả sản phẩm</a>
+                                </div>
+                            </div>
+                            <div class="lm-niche"><img src="~/Content/HinhAnh/HinhAnh/Nhan_003.png" alt="Nhẫn vàng đính đá" /></div>
+                        </div>
+                    </div>
+                    <div class="carousel-item">
+                        <div class="lm-hero-slide">
+                            <div>
+                                <h1>Tỏa sáng khí chất,<br />vượt thời gian</h1>
+                                <p>Những thiết kế tinh xảo giúp bạn khẳng định phong cách thanh lịch và đẳng cấp.</p>
+                                <div class="lm-hero-actions">
+                                    <a href="@Url.Action("ProductDetails", "Main", new { id = 23 })" class="btn btn-lm-gold">Xem sản phẩm này</a>
+                                    <a href="#san-pham" class="btn btn-lm-light">Tất cả sản phẩm</a>
+                                </div>
+                            </div>
+                            <div class="lm-niche"><img src="~/Content/HinhAnh/HinhAnh/BongTai_003.png" alt="Bông tai đính đá" /></div>
+                        </div>
+                    </div>
+                    <div class="carousel-item">
+                        <div class="lm-hero-slide">
+                            <div>
+                                <h1>Tinh hoa chế tác,<br />vẻ đẹp quý phái</h1>
+                                <p>Mỗi món trang sức là sự kết hợp giữa nghệ thuật chế tác và vẻ đẹp sang trọng.</p>
+                                <div class="lm-hero-actions">
+                                    <a href="@Url.Action("ProductDetails", "Main", new { id = 31 })" class="btn btn-lm-gold">Xem sản phẩm này</a>
+                                    <a href="#san-pham" class="btn btn-lm-light">Tất cả sản phẩm</a>
+                                </div>
+                            </div>
+                            <div class="lm-niche"><img src="~/Content/HinhAnh/HinhAnh/VongTay_001.png" alt="Vòng tay" /></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="carousel-indicators">
+                    <button type="button" data-bs-target="#bannerCarousel" data-bs-slide-to="0" class="active" aria-label="Ảnh 1"></button>
+                    <button type="button" data-bs-target="#bannerCarousel" data-bs-slide-to="1" aria-label="Ảnh 2"></button>
+                    <button type="button" data-bs-target="#bannerCarousel" data-bs-slide-to="2" aria-label="Ảnh 3"></button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="container lm-section">
+        <div class="lm-cats">
+            <a class="lm-cat" href="@Url.Action("Index", "Main", new { idLoai = 1 })"><span><img src="~/Content/HinhAnh/HinhAnh/Nhan_001.png" alt="" loading="lazy" /></span>Nhẫn</a>
+            <a class="lm-cat" href="@Url.Action("Index", "Main", new { idLoai = 2 })"><span><img src="~/Content/HinhAnh/HinhAnh/DayChuyen_001.png" alt="" loading="lazy" /></span>Dây chuyền</a>
+            <a class="lm-cat" href="@Url.Action("Index", "Main", new { idLoai = 3 })"><span><img src="~/Content/HinhAnh/HinhAnh/BongTai_001.png" alt="" loading="lazy" /></span>Bông tai</a>
+            <a class="lm-cat" href="@Url.Action("Index", "Main", new { idLoai = 4 })"><span><img src="~/Content/HinhAnh/HinhAnh/VongTay_001.png" alt="" loading="lazy" /></span>Vòng tay</a>
+            <a class="lm-cat" href="@Url.Action("Index", "Main", new { idLoai = 5 })"><span><img src="~/Content/HinhAnh/HinhAnh/DongHo_001.png" alt="" loading="lazy" /></span>Đồng hồ</a>
+            <a class="lm-cat" href="@Url.Action("Index", "Main", new { idLoai = 6 })"><span><img src="~/Content/HinhAnh/HinhAnh/Charm_001.png" alt="" loading="lazy" /></span>Charm</a>
+            <a class="lm-cat" href="@Url.Action("Index", "Main", new { idLoai = 7 })"><span><img src="~/Content/HinhAnh/HinhAnh/LacChan_003.png" alt="" loading="lazy" /></span>Lắc chân</a>
+            <a class="lm-cat" href="@Url.Action("Index", "Main", new { idLoai = 8 })"><span><img src="~/Content/HinhAnh/HinhAnh/Nam_007.png" alt="" loading="lazy" /></span>Nam</a>
+        </div>
+    </section>
+
+    <section class="container lm-section">
+        <div class="lm-rail-head">
+            <h2 class="lm-title">Mới về</h2>
+            <div class="d-none d-md-flex gap-2">
+                <button type="button" class="lm-arrow" data-rail="-1" aria-label="Xem trước"><i class="fas fa-chevron-left"></i></button>
+                <button type="button" class="lm-arrow" data-rail="1" aria-label="Xem tiếp"><i class="fas fa-chevron-right"></i></button>
+            </div>
+        </div>
+        <div class="lm-rail" id="newRail">
+            @foreach (var sp in Model.Take(12))
+            {
+                var img = sp.tblHinhAnhs.FirstOrDefault();
+                <a class="lm-card" href="@Url.Action("ProductDetails", "Main", new { id = sp.MaSP })">
+                    <div class="lm-card-img">
+                        <img src="~/Content/HinhAnh/@(img != null ? img.HinhAnhUrl : "no-image.jpg")" alt="@sp.TenSP" loading="lazy" />
+                    </div>
+                    <div class="lm-card-name">@sp.TenSP</div>
+                    <div class="lm-price">@string.Format("{0:N0} đ", sp.GiaBIGINT)</div>
+                </a>
+            }
+        </div>
+    </section>
+}
+else
+{
+    <section class="lm-band">
+        <div class="container">
+            <h1>@(tenDanhMuc ?? "Kết quả cho “" + tuKhoa + "”")</h1>
+            <p>@Model.Count sản phẩm</p>
+        </div>
+    </section>
+}
+
+<section class="container lm-section" id="san-pham">
+    @if (!dangLoc)
+    {
+        <h2 class="lm-title mb-4">Tất cả sản phẩm</h2>
+    }
+
+    @if (!Model.Any())
+    {
+        <div class="lm-empty">
+            <p class="mb-3">Chưa tìm thấy sản phẩm phù hợp. Thử từ khóa khác hoặc xem toàn bộ cửa hàng.</p>
+            <a href="@Url.Action("Index", "Main")" class="btn btn-lm">Xem tất cả sản phẩm</a>
+        </div>
+    }
+    else
+    {
+        <div class="row gx-4">
+            <div class="col-lg-3">
+                <button class="btn btn-lm-line w-100 d-lg-none mb-3" type="button" data-bs-toggle="collapse" data-bs-target="#filterPanel">
+                    <i class="fas fa-sliders-h me-2"></i>Bộ lọc
+                </button>
+                <aside class="collapse lm-filter mb-3" id="filterPanel">
+                    <fieldset>
+                        <legend>Loại sản phẩm</legend>
+                        @foreach (var ten in loaiDuyNhat)
+                        {
+                            <div class="form-check">
+                                <input class="form-check-input filter-check" type="checkbox" data-type="loai" value="@ten" id="L-@ten" />
+                                <label class="form-check-label" for="L-@ten">@ten</label>
+                            </div>
+                        }
+                    </fieldset>
+                    <fieldset>
+                        <legend>Chất liệu</legend>
+                        @foreach (var ten in chatlieuDuyNhat)
+                        {
+                            <div class="form-check">
+                                <input class="form-check-input filter-check" type="checkbox" data-type="chatlieu" value="@ten" id="C-@ten" />
+                                <label class="form-check-label" for="C-@ten">@ten</label>
+                            </div>
+                        }
+                    </fieldset>
+                    <fieldset>
+                        <legend>Thương hiệu</legend>
+                        @foreach (var ten in thDuyNhat)
+                        {
+                            <div class="form-check">
+                                <input class="form-check-input filter-check" type="checkbox" data-type="thuonghieu" value="@ten" id="T-@ten" />
+                                <label class="form-check-label" for="T-@ten">@ten</label>
+                            </div>
+                        }
+                    </fieldset>
+                </aside>
+            </div>
+
+            <div class="col-lg-9">
+                <div class="row g-3" id="product-list" data-search="@tuKhoa" data-category="@tenDanhMuc">
+                    @Html.Partial("_SanPhamPartial", dangLoc ? Model : Model.Take(12).ToList())
+                </div>
+                @if (!dangLoc && Model.Count > 12)
+                {
+                    <div class="text-center mt-3">
+                        <button id="btnLoadMore" type="button" class="btn btn-lm-line px-5">Xem thêm sản phẩm</button>
+                    </div>
+                }
+            </div>
+        </div>
+    }
+</section>
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script>
+$(function () {
+    var $list = $('#product-list');
+    var banDau = $list.html();
+    var page = 1;
+
+    function daChon(type) {
+        return $('.filter-check[data-type="' + type + '"]:checked').map(function () { return $(this).val(); }).get();
+    }
+
+    $(document).on('change', '.filter-check', function () {
+        // Bỏ hết lựa chọn thì trả lại danh sách lúc đầu
+        if ($('.filter-check:checked').length === 0) {
+            $list.html(banDau);
+            page = 1;
+            $('#btnLoadMore').show();
+            return;
+        }
+        var loais = daChon('loai');
+        var danhMuc = $list.attr('data-category');
+        if (loais.length === 0 && danhMuc) loais = [danhMuc];
+
+        $list.css('opacity', .5);
+        $.post('@Url.Action("LocSanPham", "Main")', $.param({
+            searchString: $list.attr('data-search'),
+            loais: loais,
+            chatlieus: daChon('chatlieu'),
+            thuonghieus: daChon('thuonghieu')
+        }, true), function (data) {
+            $list.html($.trim(data) || '<div class="col-12"><div class="lm-empty">Không có sản phẩm khớp bộ lọc. Bỏ bớt lựa chọn để xem thêm.</div></div>');
+            $list.css('opacity', 1);
+            $('#btnLoadMore').hide();
+        });
+    });
+
+    $(document).on('click', '#btnLoadMore', function () {
+        page++;
+        $.get('@Url.Action("LoadSanPham", "Main")', { page: page }, function (data) {
+            if ($.trim(data) === "") {
+                $('#btnLoadMore').hide();
+            } else {
+                $list.append(data);
+            }
+        });
+    });
+
+    $('[data-rail]').on('click', function () {
+        var rail = document.getElementById('newRail');
+        rail.scrollBy({ left: rail.clientWidth * Number($(this).data('rail')), behavior: 'smooth' });
+    });
+});
+</script>

@@ -1,0 +1,126 @@
+﻿@{
+    Layout = null;
+    var gio = Session["GioHang"] as List<WebBanTS.Models.CartItem>;
+    var soLuongGio = gio != null ? gio.Sum(n => n.iSoLuong) : 0;
+}
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@(ViewBag.Title ?? "LUMIERE Jewelry")</title>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Cormorant+Garamond:wght@600&display=swap" rel="stylesheet" />
+    <link href="~/Content/Css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" rel="stylesheet" />
+    <link href="~/Content/Css/lumiere.css" rel="stylesheet" />
+    <script src="~/Content/js/bootstrap.bundle.min.js" defer></script>
+</head>
+<body>
+    <header class="lm-header">
+        <div class="container">
+            <nav class="navbar navbar-expand-lg">
+                <a class="navbar-brand" href="@Url.Action("Index", "Main")">
+                    <img src="~/Content/HinhAnh/logo.png" alt="LUMIERE Jewelry" />
+                </a>
+
+                <div class="d-flex align-items-center d-lg-none ms-auto gap-2">
+                    <a href="@Url.Action("Index", "GioHang")" class="lm-cart" aria-label="Giỏ hàng">
+                        <i class="fas fa-shopping-bag"></i><span>@soLuongGio</span>
+                    </a>
+                    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-label="Mở menu">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                </div>
+
+                <div class="collapse navbar-collapse" id="mainNav">
+                    <ul class="navbar-nav me-auto ms-lg-3">
+                        <li class="nav-item"><a class="nav-link" href="@Url.Action("Index", "Main")">Trang chủ</a></li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">Sản phẩm</a>
+                            <ul class="dropdown-menu">
+                                <li><a class="dropdown-item" href="@Url.Action("Index", "Main", new { idLoai = 1 })">Nhẫn</a></li>
+                                <li><a class="dropdown-item" href="@Url.Action("Index", "Main", new { idLoai = 2 })">Dây chuyền</a></li>
+                                <li><a class="dropdown-item" href="@Url.Action("Index", "Main", new { idLoai = 3 })">Bông tai</a></li>
+                                <li><a class="dropdown-item" href="@Url.Action("Index", "Main", new { idLoai = 4 })">Vòng tay</a></li>
+                                <li><a class="dropdown-item" href="@Url.Action("Index", "Main", new { idLoai = 5 })">Đồng hồ</a></li>
+                                <li><a class="dropdown-item" href="@Url.Action("Index", "Main", new { idLoai = 6 })">Charm</a></li>
+                                <li><a class="dropdown-item" href="@Url.Action("Index", "Main", new { idLoai = 7 })">Lắc chân</a></li>
+                                <li><a class="dropdown-item" href="@Url.Action("Index", "Main", new { idLoai = 8 })">Trang sức nam</a></li>
+                            </ul>
+                        </li>
+                        <li class="nav-item"><a class="nav-link" href="@Url.Action("About", "Main")">Giới thiệu</a></li>
+                        <li class="nav-item"><a class="nav-link" href="@Url.Action("Contact", "Main")">Liên hệ</a></li>
+                    </ul>
+
+                    <form class="lm-search me-lg-2" action="@Url.Action("Index", "Main")" method="get" role="search">
+                        <input type="search" name="searchString" value="@ViewBag.CurrentFilter" placeholder="Tìm sản phẩm..." aria-label="Tìm sản phẩm" />
+                        <button type="submit" aria-label="Tìm"><i class="fas fa-search"></i></button>
+                    </form>
+
+                    <a href="@Url.Action("Index", "GioHang")" class="lm-cart me-2 d-none d-lg-inline-flex" aria-label="Giỏ hàng">
+                        <i class="fas fa-shopping-bag"></i><span>@soLuongGio</span>
+                    </a>
+
+                    @if (Session["User"] != null)
+                    {
+                        <span class="lm-user me-2"><i class="far fa-user-circle"></i> @Session["UserName"]</span>
+                        <a href="@Url.Action("Logout", "Account")" class="btn btn-sm btn-lm-line">Đăng xuất</a>
+                    }
+                    else
+                    {
+                        <a href="@Url.Action("Login", "Account")" class="btn btn-sm btn-lm-line me-2">Đăng nhập</a>
+                        <a href="@Url.Action("Register", "Account")" class="btn btn-sm btn-lm">Đăng ký</a>
+                    }
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        @RenderBody()
+    </main>
+
+    <footer class="lm-footer">
+        <div class="container pt-5 pb-4">
+            <img class="lm-footer-logo" src="~/Content/HinhAnh/logo.png" alt="LUMIERE Jewelry" />
+            <div class="row gy-4">
+                <div class="col-6 col-md-2">
+                    <h6>Khám phá</h6>
+                    <a href="@Url.Action("Index", "Main", new { idLoai = 6 })">Charm</a>
+                    <a href="@Url.Action("Index", "Main", new { idLoai = 4 })">Vòng tay</a>
+                    <a href="@Url.Action("Index", "Main", new { idLoai = 2 })">Dây chuyền</a>
+                    <a href="@Url.Action("Index", "Main", new { idLoai = 3 })">Bông tai</a>
+                    <a href="@Url.Action("Index", "Main", new { idLoai = 1 })">Nhẫn</a>
+                </div>
+                <div class="col-6 col-md-3">
+                    <h6>Chăm sóc khách hàng</h6>
+                    <a href="@Url.Action("Contact", "Main")">Câu hỏi thường gặp</a>
+                    <a href="@Url.Action("Contact", "Main")">Chính sách bảo mật</a>
+                    <a href="@Url.Action("Contact", "Main")">Chính sách thanh toán</a>
+                    <a href="@Url.Action("Contact", "Main")">Chính sách giao nhận</a>
+                    <a href="@Url.Action("Contact", "Main")">Chính sách đổi hàng</a>
+                    <a href="@Url.Action("Contact", "Main")">Cách thức bảo quản</a>
+                </div>
+                <div class="col-6 col-md-2">
+                    <h6>Giao hàng</h6>
+                    <a href="@Url.Action("Contact", "Main")">Giao hàng tiết kiệm</a>
+                    <a href="@Url.Action("Contact", "Main")">Ahamove</a>
+                    <a href="@Url.Action("Contact", "Main")">Kiểm tra đơn hàng</a>
+                </div>
+                <div class="col-6 col-md-2">
+                    <h6>Cửa hàng</h6>
+                    <a href="@Url.Action("Contact", "Main")">Hệ thống toàn quốc</a>
+                </div>
+                <div class="col-12 col-md-3">
+                    <h6>Về LUMIERE</h6>
+                    <a href="@Url.Action("About", "Main")">Về chúng tôi</a>
+                    <a href="@Url.Action("About", "Main")">Câu chuyện LUMIERE</a>
+                    <a href="@Url.Action("Contact", "Main")">Tuyển dụng</a>
+                    <a href="@Url.Action("About", "Main")">Blogs</a>
+                </div>
+            </div>
+        </div>
+        <div class="lm-copy">© @DateTime.Now.Year LUMIERE Jewelry</div>
+    </footer>
+</body>
+</html>

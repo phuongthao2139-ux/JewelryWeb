@@ -1,0 +1,27 @@
+﻿@model List<WebBanTS.tblTrangSuc>
+
+@foreach (var sp in Model)
+{
+    var img = sp.tblHinhAnhs.FirstOrDefault();
+    bool coDanhGia = sp.BinhLuans != null && sp.BinhLuans.Any();
+    int displayStars = coDanhGia ? (int)Math.Round(sp.BinhLuans.Average(x => (double)(x.SoSao ?? 0))) : 0;
+
+    <div class="col-6 col-md-4 col-xl-3 mb-3 d-flex">
+        <a class="lm-card" href="@Url.Action("ProductDetails", "Main", new { id = sp.MaSP })">
+            <div class="lm-card-img">
+                <img src="~/Content/HinhAnh/@(img != null ? img.HinhAnhUrl : "no-image.jpg")" alt="@sp.TenSP" loading="lazy" />
+            </div>
+            <div class="lm-card-name">@sp.TenSP</div>
+            <div class="lm-stars">
+                @if (coDanhGia)
+                {
+                    for (int i = 1; i <= 5; i++)
+                    {
+                        <i class="@(i <= displayStars ? "fas" : "far") fa-star"></i>
+                    }
+                }
+            </div>
+            <div class="lm-price">@string.Format("{0:N0}", sp.GiaBIGINT) đ</div>
+        </a>
+    </div>
+}

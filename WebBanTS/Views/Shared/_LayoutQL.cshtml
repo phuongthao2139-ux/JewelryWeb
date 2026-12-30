@@ -1,0 +1,71 @@
+﻿@{
+    Layout = null;
+    var controller = (ViewContext.RouteData.Values["controller"] ?? "").ToString();
+    var action = (ViewContext.RouteData.Values["action"] ?? "").ToString();
+    Func<string, string, string> dangChon = (c, a) => controller == c && action == a ? "active" : "";
+    var menu = new[] {
+        new { C = "QuanLy", A = "Index", Ten = "Tổng quan", Icon = "bi-grid" },
+        new { C = "QuanLy", A = "QLSP", Ten = "Sản phẩm", Icon = "bi-gem" },
+        new { C = "QuanLyDH", A = "Index", Ten = "Đơn hàng", Icon = "bi-receipt" },
+        new { C = "QuanLyDH", A = "ThongkeDT", Ten = "Thống kê", Icon = "bi-bar-chart" }
+    };
+}
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@(ViewBag.Title ?? "Quản lý") - LUMIERE Admin</title>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Cormorant+Garamond:wght@600&display=swap" rel="stylesheet" />
+    <link href="~/Content/Css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+    <link href="~/Content/Css/lumiere-admin.css" rel="stylesheet" />
+</head>
+<body>
+    <nav class="ad-top d-lg-none d-flex justify-content-between align-items-center px-3 py-2">
+        <strong>LUMIERE Admin</strong>
+        <button type="button" class="btn btn-sm text-white" data-bs-toggle="offcanvas" data-bs-target="#adminSidebar" aria-label="Mở menu">
+            <i class="bi bi-list fs-4"></i>
+        </button>
+    </nav>
+
+    <div class="offcanvas offcanvas-start ad-offcanvas" tabindex="-1" id="adminSidebar">
+        <div class="offcanvas-header">
+            <span>@(Session["UserName"] ?? "Admin")</span>
+            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Đóng"></button>
+        </div>
+        <div class="offcanvas-body ad-nav">
+            @foreach (var m in menu)
+            {
+                <a href="@Url.Action(m.A, m.C)" class="@dangChon(m.C, m.A)"><i class="bi @m.Icon"></i>@m.Ten</a>
+            }
+            <a href="@Url.Action("Index", "Main")"><i class="bi bi-shop"></i>Xem cửa hàng</a>
+            <a href="@Url.Action("Logout", "Account")"><i class="bi bi-box-arrow-right"></i>Đăng xuất</a>
+        </div>
+    </div>
+
+    <div class="ad-shell">
+        <aside class="ad-side">
+            <img class="ad-brand" src="~/Content/HinhAnh/logo.png" alt="LUMIERE Jewelry" />
+            <div class="ad-user">@(Session["UserName"] ?? "Admin")</div>
+            <div class="ad-nav">
+                @foreach (var m in menu)
+                {
+                    <a href="@Url.Action(m.A, m.C)" class="@dangChon(m.C, m.A)"><i class="bi @m.Icon"></i>@m.Ten</a>
+                }
+                <a href="@Url.Action("Index", "Main")"><i class="bi bi-shop"></i>Xem cửa hàng</a>
+                <a href="@Url.Action("Logout", "Account")"><i class="bi bi-box-arrow-right"></i>Đăng xuất</a>
+            </div>
+        </aside>
+
+        <div class="ad-main">
+            @RenderBody()
+        </div>
+    </div>
+
+    <script src="~/Scripts/jquery-3.7.0.min.js"></script>
+    <script src="~/Content/js/bootstrap.bundle.min.js"></script>
+    @RenderSection("Scripts", required: false)
+</body>
+</html>
